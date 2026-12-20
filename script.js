@@ -469,14 +469,7 @@ function renderSetting() {
       ${contests.map(([date, name, role, scope]) => html`
         <div><strong>${escapeHtml(name)} · ${escapeHtml(role)}</strong>
           <span>${escapeHtml(date)} · ${escapeHtml(scope)}</span></div>`).join('')}
-    </div>`)}
-    ${section('출제와 검수 과정', html`
-      <ol class="description">
-        <li>입력 범위와 예외 상황을 정하고, 참가자가 조건을 다르게 해석할 여지가 있는지 확인합니다.</li>
-        <li>의도한 풀이가 항상 맞는지 증명하고 시간 복잡도를 계산합니다.</li>
-        <li>틀린 풀이가 통과하는 경우를 찾아 반례를 만듭니다.</li>
-        <li>경곗값과 반례를 테스트 데이터에 넣고 난이도를 조정합니다.</li>
-      </ol>`)}`;
+    </div>`)}`;
 }
 
 function renderAi() {
