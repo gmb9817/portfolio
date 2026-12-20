@@ -359,11 +359,18 @@ function renderAbout() {
   return html`
     <div class="profile">
       <div class="avatar" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></div>
-      <div><h2>장우진</h2><p>대전대신고등학교 · Jang Woojin</p></div>
+      <div>
+        <h2>장우진</h2>
+        <p>대전대신고등학교 · Jang Woojin</p>
+        <div class="links">
+          ${externalLink('GitHub', 'https://github.com/gmb9817')}
+          ${externalLink('solved.ac', 'https://solved.ac/ko/u/utilfanclub')}
+        </div>
+      </div>
     </div>
     ${section('자기소개', html`
       <div class="intro">
-        <p>알고리즘 문제를 풀고 직접 출제합니다. 선형대수로 언어 모델의 동작을 분석하고, 수학 계산을 위한 프로그래밍 언어 Matlang을 만들고 있습니다.</p>
+        <p>쓸모있는 사람이 되고 싶어 공부하는 사람입니다. 다양한 분야에서 많이 배우려고 노력해요.</p>
       </div>`)}
     ${section('경험', html`
       <div class="entries">
@@ -402,18 +409,6 @@ function renderNotes() {
 
 function externalLink(label, url) {
   return html`<a class="external" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(label)}<span aria-hidden="true">↗</span></a>`;
-}
-
-function renderContact() {
-  const profiles = [
-    ['GitHub', 'gmb9817', 'https://github.com/gmb9817'],
-    ['solved.ac', 'utilfanclub', 'https://solved.ac/ko/u/utilfanclub'],
-    ['웹사이트', 'AI Math', 'https://gmb9817.github.io/AImath/']
-  ];
-  return html`<div class="contact-fields">
-    ${profiles.map(([name, label, url]) => html`
-      <div><h2>${name}</h2><p>${externalLink(label, url)}</p></div>`).join('')}
-  </div>`;
 }
 
 function evidenceGallery(items) {
@@ -508,8 +503,7 @@ function renderFoundations() {
 const PAGES = {
   about: ['소개', renderAbout],
   projects: ['프로젝트', renderProjects],
-  notes: ['기록', renderNotes],
-  contact: ['연락', renderContact]
+  notes: ['기록', renderNotes]
 };
 
 function currentPage() {

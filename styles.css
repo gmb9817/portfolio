@@ -249,26 +249,10 @@ main {
   margin-bottom: 19px;
 }
 
-.contact-fields {
-  border-top: 1px solid var(--line);
-}
-
-.contact-fields>div {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 25px;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.contact-fields h2 {
-  font-size: 13px;
-  font-weight: 550;
-}
-
-.contact-fields p {
-  font-size: 13px;
-  color: var(--accent);
+.profile .links {
+  margin-top: 8px;
+  gap: 16px;
+  font-size: 12px;
 }
 
 @media (min-width:1500px) {
@@ -330,7 +314,7 @@ main {
 
   nav {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 3px;
     max-width: 480px;
     margin: auto;
@@ -397,16 +381,6 @@ main {
 
   .detail-section h2 {
     font-size: 13px;
-  }
-
-  .contact-fields>div {
-    grid-template-columns: 90px 1fr;
-    gap: 20px;
-    padding: 24px 0;
-  }
-
-  .contact-fields h2,.contact-fields p {
-    font-size: 12px;
   }
 }
 
