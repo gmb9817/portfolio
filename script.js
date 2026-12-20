@@ -222,6 +222,27 @@ const PROJECTS = [
 
 const EVIDENCE = [
   {
+    id: 'vibe-coding-2026',
+    title: '2026 바이브코딩 앱 제작 챌린지 · 우수상',
+    caption: '강원정보문화산업진흥원장상 · 2026년 10월 31일',
+    image: './assets/certificate-vibe-coding-2026.webp',
+    alt: '2026 바이브코딩 앱 제작 챌린지 우수상 상장'
+  },
+  {
+    id: 'koi-2026-overall',
+    title: '한국정보올림피아드 2026 · 전체부문 동상',
+    caption: '제43회 한국정보올림피아드 1차대회 고등부 전체부문 · 2026년 5월 26일',
+    image: './assets/certificate-koi-2026-overall-crop.webp',
+    alt: '제43회 한국정보올림피아드 1차대회 고등부 전체부문 동상 상장 발췌'
+  },
+  {
+    id: 'koi-2026-general',
+    title: '한국정보올림피아드 2026 · 일반고부문 동상',
+    caption: '제43회 한국정보올림피아드 1차대회 고등부 일반고부문 · 2026년 5월 26일',
+    image: './assets/certificate-koi-2026-general-crop.webp',
+    alt: '제43회 한국정보올림피아드 1차대회 고등부 일반고부문 동상 상장 발췌'
+  },
+  {
     id: 'steam',
     title: '교육부장관상 · 융합형 연구과제 성과발표회',
     caption: '수소충전소 최적 입지 분석 R&E 성과 증빙입니다.',
@@ -308,6 +329,9 @@ const contests = [
 const timeline = [
   ['고등학교 2학년 · 2026', [
     ['APIO Official Participant', '국내 13위, 아시아 109위 / 1,043명'],
+    ['제8회 한국코드페어 SW공모전', '고등부 본선 진출 · 유틸팬클럽 팀', 'https://kcf.or.kr/84/?bmode=view&idx=172877153'],
+    ['2026 바이브코딩 앱 제작 챌린지', '우수상 · 강원정보문화산업진흥원장상'],
+    ['제43회 한국정보올림피아드 1차', '고등부 전체부문 동상 · 일반고부문 동상'],
     ['제13기 한성 노벨 영·수재 장학생', '장학생 선발']
   ]],
   ['고등학교 1학년 · 2025', [
@@ -457,8 +481,11 @@ function renderProjectDetail(project) {
 function renderHonors() {
   return timeline.map(([year, awards]) => section(year, html`
     <div class="records">
-      ${awards.map(([title, result]) => html`
-        <div><strong>${escapeHtml(title)}</strong><span>${escapeHtml(result)}</span></div>`).join('')}
+      ${awards.map(([title, result, source]) => html`
+        <div>
+          <strong>${escapeHtml(title)}</strong>
+          <span>${escapeHtml(result)}${source ? ` · ${externalLink('공식 발표', source)}` : ''}</span>
+        </div>`).join('')}
     </div>`)).join('') + evidenceGallery(EVIDENCE);
 }
 
