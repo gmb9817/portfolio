@@ -329,7 +329,7 @@ const contests = [
 const timeline = [
   ['고등학교 2학년 · 2026', [
     ['APIO Official Participant', '국내 13위, 아시아 109위 / 1,043명'],
-    ['제8회 한국코드페어 SW공모전', '고등부 본선 진출 · 유틸팬클럽 팀', 'https://kcf.or.kr/84/?bmode=view&idx=172877153'],
+    ['제8회 한국코드페어 SW공모전', '고등부 본선 진출 · 유틸팬클럽 팀'],
     ['2026 바이브코딩 앱 제작 챌린지', '우수상 · 강원정보문화산업진흥원장상'],
     ['제43회 한국정보올림피아드 1차', '고등부 전체부문 동상 · 일반고부문 동상'],
     ['제13기 한성 노벨 영·수재 장학생', '장학생 선발']
@@ -481,10 +481,10 @@ function renderProjectDetail(project) {
 function renderHonors() {
   return timeline.map(([year, awards]) => section(year, html`
     <div class="records">
-      ${awards.map(([title, result, source]) => html`
+      ${awards.map(([title, result]) => html`
         <div>
           <strong>${escapeHtml(title)}</strong>
-          <span>${escapeHtml(result)}${source ? ` · ${externalLink('공식 발표', source)}` : ''}</span>
+          <span>${escapeHtml(result)}</span>
         </div>`).join('')}
     </div>`)).join('') + evidenceGallery(EVIDENCE);
 }
