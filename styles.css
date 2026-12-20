@@ -14,7 +14,6 @@
   --nav-hover-text: #44444f;
   --nav-active: #eeecfa;
   --avatar-bg: #f3f3f6;
-  --avatar-icon: #b9b9c4;
   --mobile-nav-bg: #fffffff5;
   --focus: #a79eea;
   --switch-bg: #f0f0f3;
@@ -37,7 +36,6 @@
   --nav-hover-text: #ededf2;
   --nav-active: #302a47;
   --avatar-bg: #29292f;
-  --avatar-icon: #777681;
   --mobile-nav-bg: #1c1c1ff5;
   --focus: #a79ae9;
   --switch-bg: #25252b;
@@ -194,16 +192,8 @@ main {
   width: 82px;
   border-radius: 25px;
   background: var(--avatar-bg);
-  display: grid;
-  place-items: center;
-  color: var(--avatar-icon);
+  object-fit: cover;
   flex-shrink: 0;
-}
-
-.avatar .icon {
-  height: 29px;
-  width: 29px;
-  stroke-width: 1.25;
 }
 
 .profile p {
@@ -354,11 +344,6 @@ main {
     width: 67px;
     height: 67px;
     border-radius: 21px;
-  }
-
-  .avatar .icon {
-    width: 25px;
-    height: 25px;
   }
 
   .profile p {

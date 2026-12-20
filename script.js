@@ -382,7 +382,7 @@ function row(href, title, subtitle, label = '') {
 function renderAbout() {
   return html`
     <div class="profile">
-      <div class="avatar" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></div>
+      <img class="avatar" src="./assets/github-avatar.png" width="82" height="82" alt="장우진의 GitHub 프로필 사진">
       <div>
         <h2>장우진</h2>
         <p>대전대신고등학교 · Jang Woojin</p>
